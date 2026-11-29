@@ -7,6 +7,11 @@
 [![CI](https://github.com/teyfikoz/ethnidata/actions/workflows/ci.yml/badge.svg)](https://github.com/teyfikoz/ethnidata/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![GitHub Sponsors](https://img.shields.io/github/sponsors/teyfikoz?label=Sponsor&logo=GitHub)](https://github.com/sponsors/teyfikoz)
+
+## Support the Project
+
+If EthniData saves you time or powers your product, consider [sponsoring on GitHub](https://github.com/sponsors/teyfikoz). Every contribution helps keep the dataset updated and the library maintained.
 
 ## Installation
 
