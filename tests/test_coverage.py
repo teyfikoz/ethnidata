@@ -1,7 +1,6 @@
 """Extended coverage tests for ethnidata — morphology, explainability, synthetic, data_sources."""
 
 import pytest
-import math
 
 
 # ── MorphologyEngine ──────────────────────────────────────────────────────────
@@ -328,7 +327,7 @@ def test_religious_database_import():
 
 
 def test_religious_database_predict_islam():
-    from ethnidata.data_sources.religious import ReligiousNamesDatabase, Religion
+    from ethnidata.data_sources.religious import ReligiousNamesDatabase
     db = ReligiousNamesDatabase()
     result = db.infer_religion("Muhammad")
     assert result is not None  # returns Religion enum or None

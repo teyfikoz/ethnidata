@@ -11,7 +11,6 @@ import pandas as pd
 from pathlib import Path
 from unidecode import unidecode
 import pycountry
-from collections import Counter
 
 RAW_DIR = Path(__file__).parent.parent / "data" / "raw"
 PROCESSED_DIR = Path(__file__).parent.parent / "data" / "processed"
@@ -277,22 +276,22 @@ print("\n" + "="*70)
 print("İSTATİSTİKLER")
 print("="*70)
 
-print(f"\n📊 Kaynak dağılımı:")
+print("\n📊 Kaynak dağılımı:")
 print(df['source'].value_counts())
 
-print(f"\n📊 İsim tipi:")
+print("\n📊 İsim tipi:")
 print(df['name_type'].value_counts())
 
-print(f"\n📊 Bölge dağılımı:")
+print("\n📊 Bölge dağılımı:")
 print(df['region'].value_counts())
 
-print(f"\n📊 Dil dağılımı (top 15):")
+print("\n📊 Dil dağılımı (top 15):")
 print(df['language'].value_counts().head(15))
 
-print(f"\n📊 Gender dağılımı:")
+print("\n📊 Gender dağılımı:")
 print(df['gender'].value_counts())
 
-print(f"\n📊 Ülke dağılımı (top 20):")
+print("\n📊 Ülke dağılımı (top 20):")
 print(df['country_code'].value_counts().head(20))
 
 print("\n" + "="*70)

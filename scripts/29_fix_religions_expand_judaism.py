@@ -326,7 +326,7 @@ def main():
     print("FINAL RESULTS")
     print("=" * 80)
     print(f"\n📊 Total records: {total_before:,} → {total_after:,} (+{total_after-total_before:,})")
-    print(f"\n📊 Final religion distribution:")
+    print("\n📊 Final religion distribution:")
 
     total_with_religion = 0
     for row in cursor.fetchall():

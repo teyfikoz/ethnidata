@@ -14,10 +14,10 @@ Support for:
 
 import csv
 import os
-from typing import Dict, List, Optional
-from dataclasses import dataclass
-from urllib.request import urlretrieve
 import tempfile
+from dataclasses import dataclass
+from typing import Dict, List, Optional
+from urllib.request import urlretrieve
 
 
 @dataclass
@@ -61,7 +61,7 @@ class CensusDataLoader:
         self,
         min_frequency: int = 100,
         force_download: bool = False
-    ) -> List[CensusNameRecord]:
+    ) -> list[CensusNameRecord]:
         """
         Load US Census Bureau surname data (2010 Census).
 
@@ -114,7 +114,7 @@ class CensusDataLoader:
         print(f"   ✅ Loaded {len(records):,} US surnames")
         return records
 
-    def load_uk_baby_names_mock(self) -> List[CensusNameRecord]:
+    def load_uk_baby_names_mock(self) -> list[CensusNameRecord]:
         """
         Mock UK ONS baby names (actual implementation would parse Excel files).
 
@@ -149,7 +149,7 @@ class CensusDataLoader:
 
         return records
 
-    def load_france_insee_mock(self) -> List[CensusNameRecord]:
+    def load_france_insee_mock(self) -> list[CensusNameRecord]:
         """
         Mock France INSEE first names data.
 
@@ -185,8 +185,8 @@ class CensusDataLoader:
 
     def to_ethnidata_format(
         self,
-        records: List[CensusNameRecord]
-    ) -> List[Dict]:
+        records: list[CensusNameRecord]
+    ) -> list[dict]:
         """
         Convert census records to EthniData database format.
 

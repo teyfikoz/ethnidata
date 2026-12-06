@@ -3,7 +3,6 @@
 Ek Veri Kaynakları - Wikipedia alternatifi
 """
 
-import requests
 import pandas as pd
 from pathlib import Path
 

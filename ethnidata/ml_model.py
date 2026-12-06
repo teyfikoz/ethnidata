@@ -53,8 +53,8 @@ class NameOriginModelLoader:
         if self._loaded:
             return self._session is not None
         try:
-            from huggingface_hub import hf_hub_download
             import onnxruntime as ort
+            from huggingface_hub import hf_hub_download
 
             CACHE_DIR.mkdir(parents=True, exist_ok=True)
             model_path = hf_hub_download(repo_id=HF_REPO, filename="name_origin.onnx", cache_dir=CACHE_DIR)

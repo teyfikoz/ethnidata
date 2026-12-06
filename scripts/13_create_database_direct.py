@@ -19,7 +19,7 @@ DB_DIR.mkdir(parents=True, exist_ok=True)
 # Remove old database
 if DB_FILE.exists():
     DB_FILE.unlink()
-    print(f"🗑️  Eski veritabanı silindi")
+    print("🗑️  Eski veritabanı silindi")
 
 # Metadata mappings
 COUNTRY_REGIONS = {
@@ -239,22 +239,22 @@ total = cursor.fetchone()[0]
 print(f"\n📊 Toplam kayıt: {total:,}")
 
 cursor.execute("SELECT name_type, COUNT(*) FROM names GROUP BY name_type")
-print(f"\n📊 İsim tipi:")
+print("\n📊 İsim tipi:")
 for row in cursor.fetchall():
     print(f"  {row[0]}: {row[1]:,}")
 
 cursor.execute("SELECT region, COUNT(*) FROM names GROUP BY region ORDER BY COUNT(*) DESC")
-print(f"\n📊 Bölge:")
+print("\n📊 Bölge:")
 for row in cursor.fetchall():
     print(f"  {row[0]}: {row[1]:,}")
 
 cursor.execute("SELECT source, COUNT(*) FROM names GROUP BY source ORDER BY COUNT(*) DESC")
-print(f"\n📊 Kaynak:")
+print("\n📊 Kaynak:")
 for row in cursor.fetchall():
     print(f"  {row[0]}: {row[1]:,}")
 
 cursor.execute("SELECT gender, COUNT(*) FROM names WHERE gender IS NOT NULL GROUP BY gender")
-print(f"\n📊 Gender:")
+print("\n📊 Gender:")
 for row in cursor.fetchall():
     print(f"  {row[0]}: {row[1]:,}")
 

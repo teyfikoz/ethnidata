@@ -1,13 +1,11 @@
 """FastMCP server for EthniData — exposes name origin intelligence to LLM agents."""
 from __future__ import annotations
 
-from typing import Optional
-
 from mcp.server.fastmcp import FastMCP
 
 from . import __version__
 from .predictor import EthniData
-from .schemas import PredictionSchema, FullPredictionSchema, BatchPredictionSchema
+from .schemas import BatchPredictionSchema, FullPredictionSchema, PredictionSchema
 
 mcp = FastMCP(
     "EthniData",

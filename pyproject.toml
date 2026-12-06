@@ -36,6 +36,8 @@ dev = [
     "pytest>=7.0.0",
     "pytest-cov>=4.0.0",
     "requests>=2.31.0",
+    "pydantic>=2.0",
+    "mcp>=1.0",
 ]
 build = [
     "requests>=2.31.0",
@@ -71,3 +73,15 @@ include = ["ethnidata*"]
 
 [tool.setuptools.package-data]
 ethnidata = ["*.db", "py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP"]
+ignore = ["E501", "BLE001", "RUF022", "RUF012", "F401", "UP007", "UP045", "UP035", "E402", "F841", "N806"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401", "F403"]
+"scripts/*.py" = ["E722", "F601", "F841", "E501", "F811"]

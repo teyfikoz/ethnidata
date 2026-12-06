@@ -13,9 +13,9 @@ Note: Religion is only a weak signal for ethnicity/nationality.
 Use with caution and combine with other features.
 """
 
-from typing import Dict, List, Optional
 from dataclasses import dataclass
 from enum import Enum
+from typing import Dict, List, Optional
 
 
 class Religion(Enum):
@@ -135,7 +135,7 @@ class ReligiousNamesDatabase:
             "Simran": ("F", "Gurbani name - Meditation"),
         }
 
-    def get_names_by_religion(self, religion: Religion) -> List[ReligiousNameRecord]:
+    def get_names_by_religion(self, religion: Religion) -> list[ReligiousNameRecord]:
         """
         Get all names for a specific religion.
 
@@ -202,7 +202,7 @@ class ReligiousNamesDatabase:
 
         return None
 
-    def get_all_names(self) -> Dict[Religion, List[ReligiousNameRecord]]:
+    def get_all_names(self) -> dict[Religion, list[ReligiousNameRecord]]:
         """
         Get all religious names organized by religion.
 
@@ -226,7 +226,7 @@ class ReligiousNamesDatabase:
     def to_ethnidata_format(
         self,
         religion: Optional[Religion] = None
-    ) -> List[Dict]:
+    ) -> list[dict]:
         """
         Convert religious names to EthniData-compatible format.
 

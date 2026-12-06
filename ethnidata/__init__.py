@@ -70,13 +70,13 @@ __version__ = "5.1.0"
 __author__ = "Teyfik Oz"
 __license__ = "MIT"
 
-from .predictor import EthniData
 from .explainability import ExplainabilityEngine
 from .morphology import MorphologyEngine, NameFeatureExtractor
+from .predictor import EthniData
 
 # Synthetic module imports (optional, may not have freq_provider)
 try:
-    from .synthetic import SyntheticDataEngine, SyntheticConfig, SyntheticRecord, FrequencyProvider
+    from .synthetic import FrequencyProvider, SyntheticConfig, SyntheticDataEngine, SyntheticRecord
     __all__ = [
         "EthniData",
         "ExplainabilityEngine",

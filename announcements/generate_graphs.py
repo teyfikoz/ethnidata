@@ -4,7 +4,6 @@ Generates visualization graphs for v2.0.0 announcement
 """
 
 import matplotlib.pyplot as plt
-import matplotlib.patches as mpatches
 import numpy as np
 from pathlib import Path
 
@@ -181,7 +180,7 @@ def graph3_regional_distribution():
     # v1.3.0
     v1_data = [V1_STATS['europe'], V1_STATS['americas'], V1_STATS['asia'],
                V1_STATS['africa'], V1_STATS['oceania']]
-    v1_percentages = [x/sum(v1_data)*100 for x in v1_data]
+    [x/sum(v1_data)*100 for x in v1_data]
 
     wedges1, texts1, autotexts1 = ax1.pie(v1_data, labels=regions, autopct='%1.1f%%',
                                            colors=colors_list, startangle=90,
@@ -199,7 +198,7 @@ def graph3_regional_distribution():
     # v2.0.0
     v2_data = [V2_STATS['europe'], V2_STATS['americas'], V2_STATS['asia'],
                V2_STATS['africa'], V2_STATS['oceania']]
-    v2_percentages = [x/sum(v2_data)*100 for x in v2_data]
+    [x/sum(v2_data)*100 for x in v2_data]
 
     wedges2, texts2, autotexts2 = ax2.pie(v2_data, labels=regions, autopct='%1.1f%%',
                                            colors=colors_list, startangle=90,
@@ -434,7 +433,7 @@ def main():
     graph6_overall_comparison()
     graph7_key_improvements()
 
-    print(f"\n✅ All graphs generated successfully!")
+    print("\n✅ All graphs generated successfully!")
     print(f"📁 Location: {OUTPUT_DIR}")
     print(f"\n📊 Generated {len(list(OUTPUT_DIR.glob('*.png')))} images:")
     for img in sorted(OUTPUT_DIR.glob('*.png')):

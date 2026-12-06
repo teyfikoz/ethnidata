@@ -98,12 +98,12 @@ with_religion_final = cursor.fetchone()[0]
 print(f"\n📊 Din bilgisi olan: {with_religion_final:,} ({with_religion_final/total*100:.1f}%)")
 
 cursor.execute("SELECT region, COUNT(*) FROM names GROUP BY region ORDER BY COUNT(*) DESC")
-print(f"\n📊 Bölge dağılımı:")
+print("\n📊 Bölge dağılımı:")
 for row in cursor.fetchall():
     print(f"  {row[0]}: {row[1]:,}")
 
 cursor.execute("SELECT religion, COUNT(*) FROM names WHERE religion IS NOT NULL GROUP BY religion ORDER BY COUNT(*) DESC")
-print(f"\n📊 Din dağılımı:")
+print("\n📊 Din dağılımı:")
 for row in cursor.fetchall():
     print(f"  {row[0]}: {row[1]:,}")
 
@@ -117,7 +117,7 @@ africa_count = cursor.fetchone()[0]
 print(f"\n🌍 Africa kayıt sayısı: {africa_count:,}")
 
 cursor.execute("SELECT country_code, COUNT(*) FROM names WHERE region = 'Africa' GROUP BY country_code ORDER BY COUNT(*) DESC LIMIT 10")
-print(f"\n🌍 Africa'dan ilk 10 ülke:")
+print("\n🌍 Africa'dan ilk 10 ülke:")
 for row in cursor.fetchall():
     print(f"  {row[0]}: {row[1]:,}")
 

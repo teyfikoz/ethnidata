@@ -16,7 +16,6 @@ Kaynaklar:
 """
 
 import pandas as pd
-import sqlite3
 from pathlib import Path
 from tqdm import tqdm
 import pycountry
@@ -295,19 +294,19 @@ print("\n" + "="*80)
 print("İSTATİSTİKLER")
 print("="*80)
 
-print(f"\n📊 İsim tipi:")
+print("\n📊 İsim tipi:")
 print(df['name_type'].value_counts())
 
-print(f"\n📊 Bölge:")
+print("\n📊 Bölge:")
 print(df['region'].value_counts())
 
-print(f"\n📊 Kaynak:")
+print("\n📊 Kaynak:")
 print(df['source'].value_counts())
 
-print(f"\n📊 Ülke (top 20):")
+print("\n📊 Ülke (top 20):")
 print(df['country_code'].value_counts().head(20))
 
-print(f"\n📊 Gender:")
+print("\n📊 Gender:")
 print(df['gender'].value_counts())
 
 print("\n" + "="*80)

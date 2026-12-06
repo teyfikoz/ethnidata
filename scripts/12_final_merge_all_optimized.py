@@ -5,7 +5,6 @@ Tüm veri kaynaklarını birleştir (vectorized operations)
 """
 
 import pandas as pd
-import sqlite3
 from pathlib import Path
 import pycountry
 from unidecode import unidecode
@@ -240,19 +239,19 @@ print("\n" + "="*80)
 print("İSTATİSTİKLER")
 print("="*80)
 
-print(f"\n📊 İsim tipi:")
+print("\n📊 İsim tipi:")
 print(final_df['name_type'].value_counts())
 
-print(f"\n📊 Bölge:")
+print("\n📊 Bölge:")
 print(final_df['region'].value_counts())
 
-print(f"\n📊 Kaynak:")
+print("\n📊 Kaynak:")
 print(final_df['source'].value_counts())
 
-print(f"\n📊 Ülke (top 20):")
+print("\n📊 Ülke (top 20):")
 print(final_df['country_code'].value_counts().head(20))
 
-print(f"\n📊 Gender:")
+print("\n📊 Gender:")
 print(final_df['gender'].value_counts())
 
 print("\n" + "="*80)

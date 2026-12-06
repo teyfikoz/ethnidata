@@ -7,8 +7,8 @@ and transparency into the decision-making process.
 License: MIT
 """
 
-from typing import Dict, List, Any, Optional
 import math
+from typing import Any, Dict, List, Optional
 
 
 class ExplainabilityEngine:
@@ -17,7 +17,7 @@ class ExplainabilityEngine:
     """
 
     @staticmethod
-    def calculate_ambiguity_score(probabilities: List[float]) -> float:
+    def calculate_ambiguity_score(probabilities: list[float]) -> float:
         """
         Calculate ambiguity score using Shannon entropy.
 
@@ -82,7 +82,7 @@ class ExplainabilityEngine:
         name_uniqueness: float = 0.0,
         morphology_signal: float = 0.0,
         entropy_penalty: float = 0.0
-    ) -> Dict[str, float]:
+    ) -> dict[str, float]:
         """
         Break down confidence score into interpretable components.
 
@@ -116,12 +116,12 @@ class ExplainabilityEngine:
     @staticmethod
     def generate_explanation(
         name: str,
-        prediction: Dict[str, Any],
-        confidence_breakdown: Dict[str, float],
+        prediction: dict[str, Any],
+        confidence_breakdown: dict[str, float],
         ambiguity_score: float,
-        morphology_patterns: Optional[List[str]] = None,
-        sources: Optional[List[str]] = None
-    ) -> Dict[str, Any]:
+        morphology_patterns: Optional[list[str]] = None,
+        sources: Optional[list[str]] = None
+    ) -> dict[str, Any]:
         """
         Generate comprehensive explanation for a prediction.
 
@@ -194,7 +194,7 @@ class ExplainabilityEngine:
         }
 
     @staticmethod
-    def explain_batch(predictions: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    def explain_batch(predictions: list[dict[str, Any]]) -> list[dict[str, Any]]:
         """
         Generate explanations for a batch of predictions.
 

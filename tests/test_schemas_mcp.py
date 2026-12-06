@@ -1,5 +1,4 @@
 """Tests for ethnidata schemas and MCP server tools."""
-import pytest
 
 
 class TestEthniDataSchemas:

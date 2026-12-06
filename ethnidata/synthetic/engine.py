@@ -10,12 +10,12 @@ Goal:
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Dict, List, Optional, Any
-import random
 import csv
 import json
+import random
 from collections import Counter
+from dataclasses import dataclass
+from typing import Any, Dict, List, Optional
 
 
 @dataclass(frozen=True)
@@ -43,13 +43,13 @@ class SyntheticRecord:
     origin_country: str
     context_country: Optional[str]
     nationality_top1: Optional[str] = None
-    nationality_topk: Optional[List[Dict[str, Any]]] = None
-    ethnicity_topk: Optional[List[Dict[str, Any]]] = None
+    nationality_topk: Optional[list[dict[str, Any]]] = None
+    ethnicity_topk: Optional[list[dict[str, Any]]] = None
 
 
 class WeightedSampler:
     """Fast weighted sampler using cumulative distribution."""
-    def __init__(self, items: List[str], weights: List[float], rng: random.Random):
+    def __init__(self, items: list[str], weights: list[float], rng: random.Random):
         if len(items) != len(weights) or not items:
             raise ValueError("items/weights mismatch or empty")
         total = sum(weights)
@@ -81,19 +81,19 @@ class FrequencyProvider:
     Adapter interface for EthniData integration.
     Implement this against your existing DB + predictor.
     """
-    def get_first_name_freq(self, country: str) -> Dict[str, int]:
+    def get_first_name_freq(self, country: str) -> dict[str, int]:
         raise NotImplementedError
 
-    def get_last_name_freq(self, country: str) -> Dict[str, int]:
+    def get_last_name_freq(self, country: str) -> dict[str, int]:
         raise NotImplementedError
 
-    def get_migration_weights(self, context_country: str) -> Dict[str, float]:
+    def get_migration_weights(self, context_country: str) -> dict[str, float]:
         return {}
 
-    def predict_full_name(self, first: str, last: str, context_country: Optional[str] = None) -> Dict[str, Any]:
+    def predict_full_name(self, first: str, last: str, context_country: Optional[str] = None) -> dict[str, Any]:
         return {"country": None, "top_countries": []}
 
-    def predict_ethnicity(self, name: str, name_type: str = "first", context_country: Optional[str] = None) -> Dict[str, Any]:
+    def predict_ethnicity(self, name: str, name_type: str = "first", context_country: Optional[str] = None) -> dict[str, Any]:
         return {"top_ethnicities": []}
 
 
@@ -105,12 +105,12 @@ class SyntheticDataEngine:
     def __init__(self, freq_provider: FrequencyProvider):
         self.freq_provider = freq_provider
 
-    def generate(self, cfg: SyntheticConfig) -> List[SyntheticRecord]:
+    def generate(self, cfg: SyntheticConfig) -> list[SyntheticRecord]:
         self._validate_cfg(cfg)
         rng = random.Random(cfg.seed)
 
         mixture = self._build_country_mixture(cfg, rng)
-        records: List[SyntheticRecord] = []
+        records: list[SyntheticRecord] = []
 
         for _ in range(cfg.size):
             origin_country = mixture.sample()
@@ -143,7 +143,7 @@ class SyntheticDataEngine:
 
         return records
 
-    def export(self, records: List[SyntheticRecord], cfg: SyntheticConfig) -> None:
+    def export(self, records: list[SyntheticRecord], cfg: SyntheticConfig) -> None:
         if cfg.export_format == "csv":
             self._export_csv(records, cfg.output_path)
         elif cfg.export_format == "jsonl":
@@ -151,7 +151,7 @@ class SyntheticDataEngine:
         else:
             raise ValueError(f"Unsupported export_format: {cfg.export_format}")
 
-    def sanity_report(self, records: List[SyntheticRecord]) -> Dict[str, Any]:
+    def sanity_report(self, records: list[SyntheticRecord]) -> dict[str, Any]:
         """Distribution checks for debugging."""
         origins = Counter(r.origin_country for r in records)
         firsts = Counter(r.first_name for r in records)
@@ -192,12 +192,12 @@ class SyntheticDataEngine:
 
         return WeightedSampler(origins, weights, rng)
 
-    def _sample_name(self, freq_map: Dict[str, int], rng: random.Random, rare_name_boost: float, noise_level: float) -> str:
+    def _sample_name(self, freq_map: dict[str, int], rng: random.Random, rare_name_boost: float, noise_level: float) -> str:
         if not freq_map:
             return "unknown"
 
         items = list(freq_map.keys())
-        weights: List[float] = []
+        weights: list[float] = []
 
         for name in items:
             f = max(1, int(freq_map[name]))
@@ -212,7 +212,7 @@ class SyntheticDataEngine:
         sampler = WeightedSampler(items, weights, rng)
         return sampler.sample()
 
-    def _export_csv(self, records: List[SyntheticRecord], path: str) -> None:
+    def _export_csv(self, records: list[SyntheticRecord], path: str) -> None:
         fieldnames = ["first_name", "last_name", "origin_country", "context_country", "nationality_top1", "nationality_topk", "ethnicity_topk"]
         with open(path, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=fieldnames)
@@ -228,7 +228,7 @@ class SyntheticDataEngine:
                     "ethnicity_topk": json.dumps(r.ethnicity_topk, ensure_ascii=False) if r.ethnicity_topk else "",
                 })
 
-    def _export_jsonl(self, records: List[SyntheticRecord], path: str) -> None:
+    def _export_jsonl(self, records: list[SyntheticRecord], path: str) -> None:
         with open(path, "w", encoding="utf-8") as f:
             for r in records:
                 obj = {

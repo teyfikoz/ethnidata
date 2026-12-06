@@ -7,8 +7,8 @@ Detects cultural/linguistic patterns in names (suffixes, prefixes, etc.)
 License: MIT
 """
 
-from typing import Dict, List, Optional
 import re
+from typing import Dict, List, Optional
 
 
 class MorphologyEngine:
@@ -103,7 +103,7 @@ class MorphologyEngine:
         return name.lower().strip().replace(" ", "").replace("-", "")
 
     @classmethod
-    def detect_patterns(cls, name: str) -> List[Dict[str, any]]:
+    def detect_patterns(cls, name: str) -> list[dict[str, any]]:
         """
         Detect morphological patterns in a name.
 
@@ -203,7 +203,7 @@ class MorphologyEngine:
         return detected
 
     @classmethod
-    def get_morphological_signal(cls, name: str, name_type: str = "last") -> Optional[Dict[str, any]]:
+    def get_morphological_signal(cls, name: str, name_type: str = "last") -> Optional[dict[str, any]]:
         """
         Get aggregated morphological signal for a name.
 
@@ -236,7 +236,7 @@ class MorphologyEngine:
         }
 
     @classmethod
-    def explain_pattern(cls, pattern_signal: Dict[str, any]) -> str:
+    def explain_pattern(cls, pattern_signal: dict[str, any]) -> str:
         """
         Generate human-readable explanation for detected pattern.
 
@@ -283,7 +283,7 @@ class NameFeatureExtractor:
     """
 
     @staticmethod
-    def get_name_features(name: str) -> Dict[str, any]:
+    def get_name_features(name: str) -> dict[str, any]:
         """
         Extract various linguistic features from a name.
 

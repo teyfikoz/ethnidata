@@ -43,7 +43,7 @@ def main():
         print(f"   → Top prediction: {result['country_name']} ({result['country']}) - {result['confidence']:.2%}")
 
         if len(result['top_countries']) > 1:
-            print(f"   → Other possibilities:")
+            print("   → Other possibilities:")
             for country in result['top_countries'][1:]:
                 print(f"      • {country['country_name']}: {country['probability']:.2%}")
 
@@ -69,7 +69,7 @@ def main():
         print(f"   → Predicted: {result['country_name']} ({result['country']}) - {result['confidence']:.2%}")
 
         if len(result['top_countries']) > 1:
-            print(f"   → Alternatives:")
+            print("   → Alternatives:")
             for country in result['top_countries'][1:]:
                 print(f"      • {country['country_name']}: {country['probability']:.2%}")
 

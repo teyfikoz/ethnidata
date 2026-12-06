@@ -8,7 +8,6 @@ Kaynaklar:
 """
 
 import requests
-import pandas as pd
 from pathlib import Path
 
 OUTPUT_DIR = Path(__file__).parent.parent / "data" / "raw" / "phone_directories"
@@ -23,9 +22,6 @@ def fetch_us_census_names():
     print("🇺🇸 US Census Bureau isimleri indiriliyor...")
 
     # Sık kullanılan isimler
-    urls = {
-        "surnames": "https://www2.census.gov/topics/genealogy/2010surnames/names.zip",
-    }
 
     # Not: ZIP dosyası olduğu için manuel indirme gerekebilir
     # Alternatif: GitHub'da hazır CSV listeler
@@ -79,7 +75,7 @@ def fetch_world_name_databases():
                 lines = len(response.text.splitlines())
                 print(f"  ✓ {country} {name_type}: {lines} isim")
 
-            except Exception as e:
+            except Exception:
                 # Bazı ülkeler için dosya olmayabilir
                 pass
 

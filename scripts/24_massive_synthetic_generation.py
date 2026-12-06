@@ -13,7 +13,6 @@ This script generates data in batches to avoid memory issues.
 
 import sqlite3
 import random
-import string
 from pathlib import Path
 from typing import List, Dict, Tuple
 import time
@@ -379,7 +378,7 @@ def main():
 
         total_generated += len(batch_data)
         batch_time = time.time() - batch_start
-        elapsed_time = time.time() - start_time
+        time.time() - start_time
 
         # Calculate statistics
         cursor = conn.cursor()
@@ -399,7 +398,7 @@ def main():
 
         # Periodic commit and optimize
         if batch_num % 10 == 0:
-            print(f"\n🔧 Optimizing database...")
+            print("\n🔧 Optimizing database...")
             conn.execute("PRAGMA optimize")
 
     # Final statistics
@@ -420,7 +419,7 @@ def main():
     print("\n" + "="*80)
     print("✅ GENERATION COMPLETE!")
     print("="*80)
-    print(f"\n📊 Final Statistics:")
+    print("\n📊 Final Statistics:")
     print(f"   Total records generated: {total_generated:,}")
     print(f"   Unique records in DB: {final_count:,}")
     print(f"   Unique names: {unique_names:,}")

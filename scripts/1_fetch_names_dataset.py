@@ -6,7 +6,6 @@ Kaynak: https://github.com/philipperemy/name-dataset
 
 import os
 import json
-import pandas as pd
 import requests
 from pathlib import Path
 

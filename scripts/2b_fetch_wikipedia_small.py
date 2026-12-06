@@ -69,7 +69,7 @@ def query_wikidata_small():
             c = item['country']
             countries[c] = countries.get(c, 0) + 1
 
-        print(f"\n📊 Ülke dağılımı (top 10):")
+        print("\n📊 Ülke dağılımı (top 10):")
         for country, count in sorted(countries.items(), key=lambda x: x[1], reverse=True)[:10]:
             print(f"  {country}: {count}")
 

@@ -12,7 +12,6 @@ TOPLAM: ~1.9M kayıt
 import sqlite3
 import json
 from pathlib import Path
-from collections import Counter
 
 # Paths
 DB_PATH = Path("ethnidata/ethnidata.db")
@@ -82,7 +81,7 @@ def import_existing_data(cursor):
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             """, row)
             count += 1
-        except Exception as e:
+        except Exception:
             pass
 
     old_conn.close()
@@ -121,7 +120,7 @@ def import_synthetic_data(cursor, filename):
                 record.get('source', 'synthetic')
             ))
             count += 1
-        except Exception as e:
+        except Exception:
             pass
 
     print(f"✓ {count:,} kayıt eklendi")

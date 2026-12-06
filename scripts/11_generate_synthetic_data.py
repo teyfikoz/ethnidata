@@ -12,8 +12,7 @@ Metodlar:
 
 import pandas as pd
 from pathlib import Path
-from collections import Counter, defaultdict
-import re
+from collections import Counter
 
 RAW_DIR = Path(__file__).parent.parent / "data" / "raw"
 OUTPUT_DIR = Path(__file__).parent.parent / "data" / "synthetic"
@@ -99,7 +98,7 @@ def generate_patronymic_names(first_names, patterns):
     patronymics = []
 
     for name in first_names[:1000]:  # İlk 1000 isim
-        name_lower = name.lower()
+        name.lower()
 
         # Scandinavian -son, -sen
         for suffix in ['son', 'sen', 'sson']:
@@ -213,7 +212,7 @@ def analyze_existing_patterns():
             suffix_counter[name[-3:].lower()] += 1
 
     print(f"  → Analiz edilen isim: {len(all_names):,}")
-    print(f"  → En yaygın sonekler:")
+    print("  → En yaygın sonekler:")
     for suffix, count in suffix_counter.most_common(15):
         print(f"     -{suffix}: {count:,}")
 
@@ -259,7 +258,7 @@ def main():
     print("\n" + "=" * 70)
     print(f"✅ TOPLAM SENTETİK VERİ: {total_synthetic:,} kayıt")
     print("=" * 70)
-    print(f"\n📁 Kaydedilen dosyalar:")
+    print("\n📁 Kaydedilen dosyalar:")
     print(f"  - name_variations.csv: {len(variations_df):,}")
     print(f"  - patronymic_names.csv: {len(patronymic_df):,}")
     print(f"  - transliterations.csv: {len(trans_df):,}")

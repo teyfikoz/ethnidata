@@ -23,10 +23,6 @@ def fetch_us_census():
     print("🇺🇸 US Census Bureau...")
 
     # SSA Baby Names (1880-2023)
-    urls = {
-        'baby_names_national': 'https://www.ssa.gov/oact/babynames/names.zip',
-        'baby_names_state': 'https://www.ssa.gov/oact/babynames/state/namesbystate.zip',
-    }
 
     # GitHub mirrors
     github_sources = {

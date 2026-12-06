@@ -6,7 +6,6 @@ Kaynak: Kaggle Olympics Historical Dataset
 """
 
 import pandas as pd
-import requests
 from pathlib import Path
 
 OUTPUT_DIR = Path(__file__).parent.parent / "data" / "raw" / "olympics"

@@ -260,7 +260,7 @@ countries = cursor.fetchone()[0]
 print(f"📊 Ülke sayısı: {countries}")
 
 cursor.execute("SELECT region, COUNT(*) FROM names GROUP BY region ORDER BY COUNT(*) DESC")
-print(f"\n🌍 Bölge dağılımı:")
+print("\n🌍 Bölge dağılımı:")
 for row in cursor.fetchall():
     pct = (row[1] / total) * 100
     print(f"  {row[0]}: {row[1]:,} ({pct:.1f}%)")
@@ -270,18 +270,18 @@ with_religion = cursor.fetchone()[0]
 print(f"\n🕌 Din bilgisi olan: {with_religion:,} ({with_religion/total*100:.1f}%)")
 
 cursor.execute("SELECT religion, COUNT(*) FROM names WHERE religion IS NOT NULL GROUP BY religion ORDER BY COUNT(*) DESC")
-print(f"\n📊 Din dağılımı:")
+print("\n📊 Din dağılımı:")
 for row in cursor.fetchall():
     print(f"  {row[0]}: {row[1]:,}")
 
 cursor.execute("SELECT language, COUNT(*) FROM names WHERE language IS NOT NULL GROUP BY language ORDER BY COUNT(*) DESC LIMIT 15")
-print(f"\n🗣️  En yaygın 15 dil:")
+print("\n🗣️  En yaygın 15 dil:")
 for row in cursor.fetchall():
     print(f"  {row[0]}: {row[1]:,}")
 
 # Top countries
 cursor.execute("SELECT country_code, COUNT(*) FROM names GROUP BY country_code ORDER BY COUNT(*) DESC LIMIT 20")
-print(f"\n🌐 En fazla kayıt olan 20 ülke:")
+print("\n🌐 En fazla kayıt olan 20 ülke:")
 for row in cursor.fetchall():
     print(f"  {row[0]}: {row[1]:,}")
 

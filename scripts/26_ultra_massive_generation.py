@@ -13,11 +13,9 @@ This will create a TRUE massive dataset with realistic global coverage.
 
 import sqlite3
 import random
-import string
 from pathlib import Path
 from typing import List, Dict, Tuple
 import time
-import hashlib
 
 # Paths
 BASE_DIR = Path(__file__).parent.parent
@@ -219,7 +217,7 @@ def expand_names(base_names: Dict[str, List[str]]) -> Dict[str, List[str]]:
 
 def create_database(output_path: str):
     """Create database"""
-    print(f"\n🏗️  Creating database...")
+    print("\n🏗️  Creating database...")
 
     conn = sqlite3.connect(output_path)
     cursor = conn.cursor()
@@ -345,7 +343,7 @@ def main():
 
         # Periodic optimization
         if idx % 10 == 0:
-            print(f"\n🔧 Optimizing database...")
+            print("\n🔧 Optimizing database...")
             conn.execute("PRAGMA optimize")
 
     # Final statistics
@@ -369,19 +367,19 @@ def main():
     print("\n" + "="*80)
     print("✅ GENERATION COMPLETE!")
     print("="*80)
-    print(f"\n📊 Final Statistics:")
+    print("\n📊 Final Statistics:")
     print(f"   Total records: {final_count:,}")
     print(f"   Unique names: {unique_names:,}")
     print(f"   Countries: {len(COUNTRIES)}")
     print(f"   Generation time: {total_time/60:.1f} minutes ({total_time/3600:.2f} hours)")
     print(f"   Average speed: {final_count/total_time:,.0f} records/sec")
 
-    print(f"\n🌍 Regional distribution:")
+    print("\n🌍 Regional distribution:")
     for region, count in region_stats:
         pct = count / final_count * 100
         print(f"   {region}: {count:,} ({pct:.1f}%)")
 
-    print(f"\n🕌 Religion distribution:")
+    print("\n🕌 Religion distribution:")
     for religion, count in sorted(religion_stats, key=lambda x: x[1], reverse=True):
         pct = count / final_count * 100
         print(f"   {religion}: {count:,} ({pct:.1f}%)")

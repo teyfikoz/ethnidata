@@ -12,13 +12,15 @@ Yeni özellikler:
 
 import sqlite3
 from pathlib import Path
-from typing import Dict, Optional, Literal
-from unidecode import unidecode
+from typing import Dict, Literal, Optional
+
 import pycountry
+from unidecode import unidecode
 
 # v4.0.0 new modules
 from .explainability import ExplainabilityEngine
 from .morphology import MorphologyEngine
+
 
 class EthniData:
     """Ethnicity, Nationality, Gender, Region and Language predictor"""
@@ -76,7 +78,7 @@ class EthniData:
         name_type: Literal["first", "last"] = "first",
         top_n: int = 5,
         explain: bool = False
-    ) -> Dict:
+    ) -> dict:
         """
         Predict nationality from name - ENHANCED v4.0.0
 
@@ -395,7 +397,7 @@ class EthniData:
     def predict_gender(
         self,
         name: str
-    ) -> Dict:
+    ) -> dict:
         """
         Predict gender from first name
 
@@ -460,7 +462,7 @@ class EthniData:
         self,
         name: str,
         name_type: Literal["first", "last"] = "first"
-    ) -> Dict:
+    ) -> dict:
         """
         Predict geographic region from name
 
@@ -522,7 +524,7 @@ class EthniData:
         name: str,
         name_type: Literal["first", "last"] = "first",
         top_n: int = 5
-    ) -> Dict:
+    ) -> dict:
         """
         Predict most likely language from name
 
@@ -586,7 +588,7 @@ class EthniData:
         name: str,
         name_type: Literal["first", "last"] = "first",
         top_n: int = 5
-    ) -> Dict:
+    ) -> dict:
         """
         Predict religion from name - NEW in v1.3.0!
 
@@ -649,7 +651,7 @@ class EthniData:
         self,
         name: str,
         name_type: Literal["first", "last"] = "first"
-    ) -> Dict:
+    ) -> dict:
         """Predict ethnicity from name (uses nationality as proxy)"""
 
         # Use nationality as ethnicity proxy since we don't have separate ethnicity data
@@ -671,7 +673,7 @@ class EthniData:
         last_name: str,
         top_n: int = 5,
         explain: bool = False
-    ) -> Dict:
+    ) -> dict:
         """
         Predict from full name (first + last) - ENHANCED v4.0.0
 
@@ -800,7 +802,7 @@ class EthniData:
         self,
         name: str,
         name_type: Literal["first", "last"] = "first"
-    ) -> Dict:
+    ) -> dict:
         """
         Predict ALL attributes at once - UPDATED v1.3.0
         Now includes: nationality, gender, region, language, religion, ethnicity
@@ -838,7 +840,7 @@ class EthniData:
 
         return result
 
-    def get_stats(self) -> Dict:
+    def get_stats(self) -> dict:
         """Get database statistics"""
 
         cursor = self.conn.cursor()

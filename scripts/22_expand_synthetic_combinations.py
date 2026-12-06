@@ -6,7 +6,6 @@ Her isim her ülke ile kombinasyonu yaparak 2M+ unique kayıt oluştur
 import sqlite3
 import random
 from pathlib import Path
-import itertools
 
 DB_PATH = Path("ethnidata/ethnidata_mega.db")
 

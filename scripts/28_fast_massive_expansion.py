@@ -64,7 +64,7 @@ EXPANSION_COUNTRIES = [
 
 def create_target_db(target_path: str):
     """Create target database with optimized schema"""
-    print(f"🏗️  Creating target database...")
+    print("🏗️  Creating target database...")
 
     conn = sqlite3.connect(target_path)
     cursor = conn.cursor()
@@ -241,23 +241,23 @@ def final_stats(db_path: str):
     print("\n" + "="*80)
     print("✅ FINAL STATISTICS - EthniData v3.0.0")
     print("="*80)
-    print(f"\n📊 Overall:")
+    print("\n📊 Overall:")
     print(f"   Total records: {total:,}")
     print(f"   Unique names: {unique_names:,}")
     print(f"   Countries: {countries}")
     print(f"   Growth from v2.0.0: {total/415734:.1f}x")
 
-    print(f"\n🌍 Regional Distribution:")
+    print("\n🌍 Regional Distribution:")
     for region, count in regions:
         pct = count / total * 100
         print(f"   {region:12s}: {count:>10,} ({pct:>5.1f}%)")
 
-    print(f"\n🕌 Religion Distribution:")
+    print("\n🕌 Religion Distribution:")
     for religion, count in religions:
         pct = count / total * 100
         print(f"   {religion:15s}: {count:>10,} ({pct:>5.1f}%)")
 
-    print(f"\n⚧  Gender Distribution (First Names):")
+    print("\n⚧  Gender Distribution (First Names):")
     for gender, count in genders:
         g_display = 'Male' if gender == 'M' else 'Female' if gender == 'F' else gender
         print(f"   {g_display:10s}: {count:>10,}")

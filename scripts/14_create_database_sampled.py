@@ -7,7 +7,6 @@ Use only 10K samples from each large source
 import pandas as pd
 import sqlite3
 from pathlib import Path
-import pycountry
 from unidecode import unidecode
 
 RAW_DIR = Path(__file__).parent.parent / "data" / "raw"
@@ -83,7 +82,7 @@ if us_sur.exists():
                 'region': 'Americas', 'language': 'English',
                 'gender': None, 'source': 'us_census'
             })
-    print(f"  ✓ ~10K kayıt")
+    print("  ✓ ~10K kayıt")
 
 # 3. US Baby Names - Sample 10K
 print("\n👶 US Baby Names (sample 10K)...")
@@ -99,7 +98,7 @@ if us_baby.exists():
                 'gender': 'F' if n.endswith('a') else None,
                 'source': 'us_baby_names'
             })
-    print(f"  ✓ ~10K kayıt")
+    print("  ✓ ~10K kayıt")
 
 # 4. World Names - Sample 10K
 print("\n🌍 World Names (sample 10K)...")
@@ -114,7 +113,7 @@ if world.exists():
                 'region': 'Other', 'language': None,
                 'gender': None, 'source': 'world_names'
             })
-    print(f"  ✓ ~10K kayıt")
+    print("  ✓ ~10K kayıt")
 
 # 5. Phone Directories - All (small files)
 print("\n📞 Phone Directories...")
@@ -163,17 +162,17 @@ cursor.execute("SELECT COUNT(*) FROM names")
 total = cursor.fetchone()[0]
 
 cursor.execute("SELECT name_type, COUNT(*) FROM names GROUP BY name_type")
-print(f"\n📊 İsim tipi:")
+print("\n📊 İsim tipi:")
 for row in cursor.fetchall():
     print(f"  {row[0]}: {row[1]:,}")
 
 cursor.execute("SELECT region, COUNT(*) FROM names GROUP BY region ORDER BY COUNT(*) DESC")
-print(f"\n📊 Bölge:")
+print("\n📊 Bölge:")
 for row in cursor.fetchall():
     print(f"  {row[0]}: {row[1]:,}")
 
 cursor.execute("SELECT source, COUNT(*) FROM names GROUP BY source")
-print(f"\n📊 Kaynak:")
+print("\n📊 Kaynak:")
 for row in cursor.fetchall():
     print(f"  {row[0]}: {row[1]:,}")
 

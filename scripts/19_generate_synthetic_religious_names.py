@@ -16,7 +16,6 @@ Toplam: ~1.6M yeni kayıt
 import json
 import random
 from pathlib import Path
-import itertools
 
 OUTPUT_DIR = Path("data/synthetic")
 OUTPUT_DIR.mkdir(exist_ok=True)

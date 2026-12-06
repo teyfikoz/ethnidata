@@ -8,8 +8,9 @@ Query Wikidata for:
 """
 
 import time
-from typing import Dict, List, Optional
 from dataclasses import dataclass
+from typing import Dict, List, Optional
+
 import requests
 
 
@@ -74,7 +75,7 @@ class WikidataNameExtractor:
         self.session = requests.Session()
         self.session.headers.update({"User-Agent": self.USER_AGENT})
 
-    def query_sparql(self, sparql_query: str, timeout: int = 30) -> List[Dict]:
+    def query_sparql(self, sparql_query: str, timeout: int = 30) -> list[dict]:
         """
         Execute SPARQL query against Wikidata.
 
@@ -112,7 +113,7 @@ class WikidataNameExtractor:
         country_q_code: str,
         limit: int = 10000,
         offset: int = 0
-    ) -> List[WikidataPerson]:
+    ) -> list[WikidataPerson]:
         """
         Extract person names for a specific country.
 
@@ -178,23 +179,23 @@ class WikidataNameExtractor:
 
         return persons
 
-    def extract_turkish_names(self, limit: int = 10000) -> List[WikidataPerson]:
+    def extract_turkish_names(self, limit: int = 10000) -> list[WikidataPerson]:
         """Extract Turkish names (convenience method)."""
         return self.extract_names_by_country("Q43", limit=limit)
 
-    def extract_japanese_names(self, limit: int = 10000) -> List[WikidataPerson]:
+    def extract_japanese_names(self, limit: int = 10000) -> list[WikidataPerson]:
         """Extract Japanese names (convenience method)."""
         return self.extract_names_by_country("Q17", limit=limit)
 
-    def extract_chinese_names(self, limit: int = 10000) -> List[WikidataPerson]:
+    def extract_chinese_names(self, limit: int = 10000) -> list[WikidataPerson]:
         """Extract Chinese names (convenience method)."""
         return self.extract_names_by_country("Q148", limit=limit)
 
     def bulk_extract(
         self,
-        country_q_codes: List[str],
+        country_q_codes: list[str],
         limit_per_country: int = 5000
-    ) -> Dict[str, List[WikidataPerson]]:
+    ) -> dict[str, list[WikidataPerson]]:
         """
         Extract names for multiple countries.
 
@@ -218,7 +219,7 @@ class WikidataNameExtractor:
 
         return results
 
-    def to_ethnidata_format(self, persons: List[WikidataPerson]) -> List[Dict]:
+    def to_ethnidata_format(self, persons: list[WikidataPerson]) -> list[dict]:
         """
         Convert WikidataPerson list to EthniData database format.
 

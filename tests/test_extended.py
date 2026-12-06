@@ -5,7 +5,6 @@ import os
 import zipfile
 import csv
 import tempfile
-import io
 
 
 # ── MorphologyEngine.explain_pattern (lines 249-277) ─────────────────────────
@@ -235,7 +234,7 @@ def _create_fake_census_zip(tmp_path: str) -> str:
 def test_census_load_us_surnames_from_fake_zip():
     from ethnidata.data_sources.census import CensusDataLoader
     with tempfile.TemporaryDirectory() as tmp:
-        zip_path = _create_fake_census_zip(tmp)
+        _create_fake_census_zip(tmp)
         loader = CensusDataLoader(cache_dir=tmp)
         # The loader checks if file exists; our zip is already there
         records = loader.load_us_surnames(min_frequency=100)
@@ -312,7 +311,7 @@ def _create_fake_ssa_zip(tmp_path: str) -> str:
 def test_ssa_load_national_data_from_fake_zip():
     from ethnidata.data_sources.ssa_names import SSABabyNamesLoader
     with tempfile.TemporaryDirectory() as tmp:
-        zip_path = _create_fake_ssa_zip(tmp)
+        _create_fake_ssa_zip(tmp)
         loader = SSABabyNamesLoader(cache_dir=tmp)
         # File already exists in tmp, so download won't be triggered
         records = loader.load_national_data(min_year=2020, max_year=2021, min_count=10)
@@ -738,7 +737,6 @@ def test_ssa_load_national_data_edge_cases():
 def test_ssa_download_mocked(monkeypatch):
     """Test download code path by mocking urlretrieve (lines 69-75)."""
     from ethnidata.data_sources.ssa_names import SSABabyNamesLoader
-    from urllib.request import urlretrieve as orig_urlretrieve
 
     with tempfile.TemporaryDirectory() as tmp:
         expected_zip = os.path.join(tmp, "ssa_names_national.zip")

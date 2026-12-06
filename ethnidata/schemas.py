@@ -26,7 +26,7 @@ class PredictionSchema(BaseModel):
     summary: str
 
     @classmethod
-    def from_result(cls, r: dict, label: str = "nationality") -> "PredictionSchema":
+    def from_result(cls, r: dict, label: str = "nationality") -> PredictionSchema:
         tops = [
             CountryProbSchema(
                 country=t.get("country"),
@@ -60,7 +60,7 @@ class FullPredictionSchema(BaseModel):
     summary: str
 
     @classmethod
-    def from_result(cls, r: dict) -> "FullPredictionSchema":
+    def from_result(cls, r: dict) -> FullPredictionSchema:
         nat = r.get("nationality")
         return cls(
             name=r.get("name", ""),

@@ -19,12 +19,9 @@ We'll generate in smart batches with deduplication.
 
 import sqlite3
 import random
-import itertools
 from pathlib import Path
-from typing import List, Dict, Tuple, Set
+from typing import List, Dict, Tuple
 import time
-import multiprocessing as mp
-from functools import partial
 
 # Paths
 BASE_DIR = Path(__file__).parent.parent
@@ -187,7 +184,7 @@ def load_base_names(db_path: str) -> Dict[str, List[str]]:
     total_combos_female = len(female_first) * len(last_names) * len(COUNTRY_CONFIG)
     total_theoretical = (total_combos_male + total_combos_female) * 2  # x2 for first+last records
 
-    print(f"\n📊 Theoretical maximum combinations:")
+    print("\n📊 Theoretical maximum combinations:")
     print(f"   Male: {total_combos_male:,} combinations")
     print(f"   Female: {total_combos_female:,} combinations")
     print(f"   Total potential records: {total_theoretical:,}")
@@ -323,7 +320,7 @@ def main():
         country_data = generate_country_data(country_code, config, base_names, config['combos'])
 
         print(f"   Generated {len(country_data):,} records")
-        print(f"   Inserting into database...")
+        print("   Inserting into database...")
 
         # Insert
         cursor = conn.cursor()
@@ -363,12 +360,12 @@ def main():
     print("\n" + "="*80)
     print("✅ GENERATION COMPLETE!")
     print("="*80)
-    print(f"\n📊 Final Statistics:")
+    print("\n📊 Final Statistics:")
     print(f"   Total records: {final_count:,}")
     print(f"   Unique names: {unique_names:,}")
     print(f"   Countries: {len(COUNTRY_CONFIG)}")
     print(f"   Generation time: {total_time/60:.1f} minutes")
-    print(f"\n📊 Religion distribution:")
+    print("\n📊 Religion distribution:")
     for religion, count in religion_stats:
         print(f"   {religion}: {count:,}")
 

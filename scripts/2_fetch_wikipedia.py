@@ -120,7 +120,7 @@ def fetch_wikipedia_data(total_limit=200000, batch_size=10000):
         country = item['country']
         countries[country] = countries.get(country, 0) + 1
 
-    print(f"\n📊 Ülke dağılımı (top 20):")
+    print("\n📊 Ülke dağılımı (top 20):")
     for country, count in sorted(countries.items(), key=lambda x: x[1], reverse=True)[:20]:
         print(f"  {country}: {count}")
 

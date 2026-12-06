@@ -9,11 +9,11 @@ Format: CSV files by year with columns: name, sex, count
 """
 
 import os
-import zipfile
-from typing import Dict, List, Optional, Tuple
-from dataclasses import dataclass
-from urllib.request import urlretrieve
 import tempfile
+import zipfile
+from dataclasses import dataclass
+from typing import Dict, List, Optional, Tuple
+from urllib.request import urlretrieve
 
 
 @dataclass
@@ -81,7 +81,7 @@ class SSABabyNamesLoader:
         min_year: int = 1990,
         max_year: int = 2023,
         min_count: int = 5
-    ) -> List[SSANameRecord]:
+    ) -> list[SSANameRecord]:
         """
         Load national baby names data.
 
@@ -134,8 +134,8 @@ class SSABabyNamesLoader:
 
     def aggregate_frequencies(
         self,
-        records: List[SSANameRecord]
-    ) -> Dict[Tuple[str, str], int]:
+        records: list[SSANameRecord]
+    ) -> dict[tuple[str, str], int]:
         """
         Aggregate name frequencies across all years.
 
@@ -155,10 +155,10 @@ class SSABabyNamesLoader:
 
     def get_top_names(
         self,
-        records: List[SSANameRecord],
+        records: list[SSANameRecord],
         gender: Optional[str] = None,
         top_n: int = 1000
-    ) -> List[Tuple[str, int]]:
+    ) -> list[tuple[str, int]]:
         """
         Get top N most popular names.
 
@@ -186,9 +186,9 @@ class SSABabyNamesLoader:
 
     def to_ethnidata_format(
         self,
-        records: List[SSANameRecord],
+        records: list[SSANameRecord],
         min_frequency: int = 100
-    ) -> List[Dict]:
+    ) -> list[dict]:
         """
         Convert SSA records to EthniData database format.
 
@@ -224,10 +224,10 @@ class SSABabyNamesLoader:
 
     def analyze_trends(
         self,
-        records: List[SSANameRecord],
+        records: list[SSANameRecord],
         name: str,
         gender: Optional[str] = None
-    ) -> Dict[int, int]:
+    ) -> dict[int, int]:
         """
         Analyze popularity trend for a specific name over time.
 

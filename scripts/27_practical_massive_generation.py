@@ -301,7 +301,7 @@ def main():
 
         # Optimize periodically
         if idx % 20 == 0:
-            print(f"\n🔧 Optimizing database...")
+            print("\n🔧 Optimizing database...")
             conn.execute("PRAGMA optimize")
 
     # Final stats
@@ -326,19 +326,19 @@ def main():
     print("\n" + "="*80)
     print("✅ GENERATION COMPLETE!")
     print("="*80)
-    print(f"\n📊 Final Statistics:")
+    print("\n📊 Final Statistics:")
     print(f"   Total records: {final_total:,}")
     print(f"   Unique names: {unique_names:,}")
     print(f"   Countries: {len(COUNTRY_WEIGHTS)}")
     print(f"   Time: {total_time/60:.1f} minutes ({total_time/3600:.2f} hours)")
     print(f"   Speed: {final_total/total_time:,.0f} records/sec")
 
-    print(f"\n🌍 Regional Distribution:")
+    print("\n🌍 Regional Distribution:")
     for region, count in regions:
         pct = count / final_total * 100
         print(f"   {region}: {count:,} ({pct:.1f}%)")
 
-    print(f"\n🕌 Religion Distribution:")
+    print("\n🕌 Religion Distribution:")
     for religion, count in religions:
         pct = count / final_total * 100
         print(f"   {religion}: {count:,} ({pct:.1f}%)")
@@ -348,7 +348,7 @@ def main():
     print(f"📁 Location: {NEW_DB_PATH}")
 
     if final_total >= TARGET_RECORDS:
-        print(f"\n🎯 ✅ SUCCESS! Target reached!")
+        print("\n🎯 ✅ SUCCESS! Target reached!")
         print(f"   Growth: {final_total/415734:.1f}x from v2.0.0")
     else:
         print(f"\n📊 Generated {final_total:,} records")

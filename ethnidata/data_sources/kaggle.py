@@ -11,9 +11,9 @@ Popular Kaggle datasets for names:
 """
 
 import csv
-from typing import Dict, List, Optional
-from dataclasses import dataclass
 import tempfile
+from dataclasses import dataclass
+from typing import Dict, List, Optional
 
 
 @dataclass
@@ -24,7 +24,7 @@ class KaggleNameRecord:
     country: str
     gender: Optional[str] = None
     frequency: int = 1
-    metadata: Optional[Dict] = None
+    metadata: Optional[dict] = None
 
 
 class KaggleNamesIntegration:
@@ -47,7 +47,7 @@ class KaggleNamesIntegration:
     def load_philippe_remy_dataset(
         self,
         filepath: Optional[str] = None
-    ) -> List[KaggleNameRecord]:
+    ) -> list[KaggleNameRecord]:
         """
         Load Philippe Remy's name-dataset.
 
@@ -66,7 +66,7 @@ class KaggleNamesIntegration:
 
         records = []
 
-        with open(filepath, 'r', encoding='utf-8') as f:
+        with open(filepath, encoding='utf-8') as f:
             reader = csv.DictReader(f)
 
             for row in reader:
@@ -91,7 +91,7 @@ class KaggleNamesIntegration:
 
         return records
 
-    def _mock_philippe_remy_data(self) -> List[KaggleNameRecord]:
+    def _mock_philippe_remy_data(self) -> list[KaggleNameRecord]:
         """Mock data for Philippe Remy dataset."""
         mock_data = [
             ("Ahmet", "first", "TR"),
@@ -114,7 +114,7 @@ class KaggleNamesIntegration:
     def load_olympics_athletes(
         self,
         filepath: Optional[str] = None
-    ) -> List[KaggleNameRecord]:
+    ) -> list[KaggleNameRecord]:
         """
         Load Olympic athletes dataset.
 
@@ -132,7 +132,7 @@ class KaggleNamesIntegration:
 
         records = []
 
-        with open(filepath, 'r', encoding='utf-8') as f:
+        with open(filepath, encoding='utf-8') as f:
             reader = csv.DictReader(f)
 
             for row in reader:
@@ -167,7 +167,7 @@ class KaggleNamesIntegration:
 
         return records
 
-    def _mock_olympics_data(self) -> List[KaggleNameRecord]:
+    def _mock_olympics_data(self) -> list[KaggleNameRecord]:
         """Mock Olympic athletes data."""
         mock_athletes = [
             ("Usain Bolt", "JAM", "M"),
@@ -190,7 +190,7 @@ class KaggleNamesIntegration:
 
         return records
 
-    def load_arabic_names_mock(self) -> List[KaggleNameRecord]:
+    def load_arabic_names_mock(self) -> list[KaggleNameRecord]:
         """Mock Arabic names dataset."""
         mock_data = [
             ("محمد", "first", "SA", "M"),  # Muhammad
@@ -203,7 +203,7 @@ class KaggleNamesIntegration:
             for n, t, c, g in mock_data
         ]
 
-    def load_indian_names_mock(self) -> List[KaggleNameRecord]:
+    def load_indian_names_mock(self) -> list[KaggleNameRecord]:
         """Mock Indian names dataset."""
         mock_data = [
             ("Sharma", "last", "IN", None),
@@ -219,8 +219,8 @@ class KaggleNamesIntegration:
 
     def aggregate_frequencies(
         self,
-        records: List[KaggleNameRecord]
-    ) -> Dict[tuple, int]:
+        records: list[KaggleNameRecord]
+    ) -> dict[tuple, int]:
         """
         Aggregate name frequencies.
 
@@ -240,9 +240,9 @@ class KaggleNamesIntegration:
 
     def to_ethnidata_format(
         self,
-        records: List[KaggleNameRecord],
+        records: list[KaggleNameRecord],
         min_frequency: int = 1
-    ) -> List[Dict]:
+    ) -> list[dict]:
         """
         Convert Kaggle records to EthniData database format.
 

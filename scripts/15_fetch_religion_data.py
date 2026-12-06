@@ -4,7 +4,6 @@ Din Verisi Toplama
 World Religion Projections ve diğer kaynaklardan din verisi
 """
 
-import requests
 import pandas as pd
 from pathlib import Path
 import json
@@ -25,7 +24,7 @@ try:
     df.to_csv(output, index=False)
     print(f"  ✓ {len(df):,} kayıt: {output}")
     print(f"  → Sütunlar: {list(df.columns)}")
-    print(f"  → İlk birkaç satır:")
+    print("  → İlk birkaç satır:")
     print(df.head())
 except Exception as e:
     print(f"  ✗ Hata: {e}")
@@ -153,7 +152,7 @@ print(f"  ✓ {len(NAME_RELIGION_PATTERNS)} din için isim pattern'leri: {output
 print("\n" + "="*80)
 print("✅ DİN VERİSİ TOPLANDI")
 print("="*80)
-print(f"\nDosyalar:")
-print(f"  - world_religion_projections.csv")
+print("\nDosyalar:")
+print("  - world_religion_projections.csv")
 print(f"  - country_religion_mapping.json ({len(COUNTRY_RELIGION_MAP)} ülke)")
 print(f"  - name_religion_patterns.json ({len(NAME_RELIGION_PATTERNS)} din)")

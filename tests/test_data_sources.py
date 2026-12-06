@@ -1,6 +1,5 @@
 """Tests for ethnidata data_sources modules (no network/DB required)."""
 
-import pytest
 
 
 # ── CensusDataLoader ──────────────────────────────────────────────────────────
