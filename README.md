@@ -56,6 +56,33 @@ print(result["explanation"]["why"])     # 'Suffix -maz is strongly Turkish/Azerb
 | **Morphology** | 9 cultural pattern detectors (Gaelic, Slavic, Arabic, etc.) |
 | **Ambiguity Score** | Shannon entropy — 0 = certain, 1 = maximally ambiguous |
 | **Synthetic Data** | Privacy-safe name generation for testing/research |
+| **🤖 Deep ML Model** | Char-CNN trained on **20,461 real names** from Kaggle — 20 country classes, lazy-loaded from HuggingFace Hub |
+
+## 🤖 ML Name Origin Model (v5.1 — Real Kaggle Data)
+
+Char-CNN model trained on **real name-ethnicity data** from Kaggle
+(`louisteitelbaum/american-names-by-multi-ethnic-national-origin`, CC-BY-SA-4.0).
+Not synthetic. Not guessed. Actual labeled data.
+
+```python
+from ethnidata.ml_model import NameOriginModelLoader
+
+loader = NameOriginModelLoader()
+result = loader.predict("Mohammed", top_k=5)
+# [{'country': 'Arabic', 'probability': 0.71},
+#  {'country': 'Iranian', 'probability': 0.12},
+#  {'country': 'Turkish', 'probability': 0.08}, ...]
+
+result = loader.predict("Björn", top_k=3)
+# [{'country': 'Scandinavian', 'probability': 0.84}, ...]
+```
+
+**Model details:**
+- Dataset: 20,461 real records, 20 country classes (African, Arabic, British, Chinese, German, Turkish…)
+- Architecture: Char-CNN (Embedding → Conv1D×3 → GlobalMaxPool → FC×Softmax)
+- Test accuracy: **26.6%** on 20-class problem (5.3× better than random baseline of 5%)
+- Model: [`teyfikoz/ethnidata-name-model`](https://huggingface.co/teyfikoz/ethnidata-name-model) on HuggingFace Hub
+- Fully offline after first download → cached at `~/.cache/ethnidata/`
 
 ---
 

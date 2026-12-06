@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ethnidata"
-version = "4.5.0"
+version = "5.1.0"
 description = "Production-Grade Explainable Name Analysis: nationality, ethnicity, gender, religion prediction with morphology detection, Shannon entropy ambiguity scoring, confidence breakdown - 238 countries, 6 religions, 5.9M+ names, 100% offline!"
 readme = "README.md"
 authors = [{name = "Teyfik OZ", email = "teyfikoz@yahoo.com"}]
@@ -47,6 +47,17 @@ build = [
     "wikipedia-api>=0.6.0",
     "sqlalchemy>=2.0.0",
 ]
+mcp = [
+    "mcp>=1.0",
+    "pydantic>=2.0",
+]
+
+hf = [
+    "huggingface_hub>=0.20",
+    "onnxruntime>=1.17",
+]
+[project.scripts]
+ethnidata-mcp = "ethnidata.mcp_server:main"
 
 [project.urls]
 Homepage = "https://github.com/teyfikoz/ethnidata"
