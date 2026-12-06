@@ -37,7 +37,7 @@ dev = [
     "pytest-cov>=4.0.0",
     "requests>=2.31.0",
     "pydantic>=2.0",
-    "mcp>=1.0",
+    "mcp>=1.0,<2.0",
 ]
 build = [
     "requests>=2.31.0",
@@ -50,7 +50,7 @@ build = [
     "sqlalchemy>=2.0.0",
 ]
 mcp = [
-    "mcp>=1.0",
+    "mcp>=1.0,<2.0",
     "pydantic>=2.0",
 ]
 
