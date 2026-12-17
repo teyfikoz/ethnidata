@@ -418,7 +418,7 @@ class EthniData:
         query = """
             SELECT gender, COUNT(*) as count
             FROM names
-            WHERE name = ? AND name_type = 'first'
+            WHERE name = ? AND name_type = 'first' AND gender IN ('M', 'F')
             GROUP BY gender
         """
 
@@ -611,7 +611,9 @@ class EthniData:
         query = """
             SELECT religion, COUNT(*) as total_freq
             FROM names
-            WHERE name = ? AND name_type = ? AND religion IS NOT NULL
+            WHERE name = ? AND name_type = ? AND religion IN (
+                'Christianity', 'Islam', 'Hinduism', 'Buddhism', 'Judaism', 'Sikhism'
+            )
             GROUP BY religion
             ORDER BY total_freq DESC
             LIMIT ?

@@ -1,6 +1,6 @@
 # EthniData
 
-**State-of-the-art name analysis engine** — predict nationality, ethnicity, gender, language, religion, and region from first/last names. 5.9M+ records, 238 countries, explainable AI, morphology detection, and synthetic data generation.
+**Name analysis engine** — estimate likely country, region, language, gender and religion labels from first/last names using a bundled offline SQLite database (415K+ records, 238 countries, 72 languages), with explainability, morphology detection, and a synthetic data generator.
 
 [![PyPI version](https://badge.fury.io/py/ethnidata.svg)](https://pypi.org/project/ethnidata/)
 [![Build](https://github.com/teyfikoz/ethnidata/actions/workflows/publish.yml/badge.svg)](https://github.com/teyfikoz/ethnidata/actions/workflows/publish.yml)
@@ -28,17 +28,23 @@ ed = EthniData()
 
 # Predict nationality from first name
 result = ed.predict_nationality("Ahmet")
-print(result["nationality"])     # Turkey
-print(result["confidence"])      # 0.87
-print(result["region"])          # Middle East
+print(result["country"])         # TUR
+print(result["country_name"])    # Türkiye
+print(result["confidence"])      # 0.1829
+print(result["region"])          # Asia
+print(result["language"])        # Turkish
 
-# With full explainability
+# With explainability
 result = ed.predict_nationality("Yılmaz", name_type="last", explain=True)
-print(result["ambiguity_score"])        # 0.21 (low = confident)
-print(result["confidence_level"])       # High
-print(result["morphology_signal"])      # {'primary_pattern': 'maz_suffix', ...}
-print(result["explanation"]["why"])     # 'Suffix -maz is strongly Turkish/Azerbaijani'
+print(result["ambiguity_score"])                     # 0.8824 (1.0 = maximally ambiguous)
+print(result["confidence_level"])                    # Low
+print(result["morphology_signal"]["primary_type"])   # turkic
+print(result["explanation"]["why"][0])               # Moderate presence in Türkiye records
 ```
+
+Predictions are frequency-based lookups in the bundled database and are often
+ambiguous: always look at `confidence`, `top_countries` and `ambiguity_score`
+rather than only the top answer.
 
 ---
 
@@ -47,10 +53,10 @@ print(result["explanation"]["why"])     # 'Suffix -maz is strongly Turkish/Azerb
 | Feature | Description |
 |---------|-------------|
 | **Nationality** | 238 countries — predict country of origin from name |
-| **Gender** | Male/female/neutral with probability score |
-| **Religion** | 6 major world religions (see breakdown below) |
-| **Ethnicity** | Fine-grained ethnic group prediction |
-| **Region** | 5 continental regions |
+| **Gender** | `'M'` / `'F'` (or `None` if unknown) with share of matching records |
+| **Religion** | Label from the database (see coverage below) |
+| **Ethnicity** | Country-level label derived from the nationality prediction |
+| **Region** | 5 continental regions + `Other` |
 | **Language** | 72 languages associated with name origin |
 | **Explainability** | Human-readable reasons for every prediction |
 | **Morphology** | 9 cultural pattern detectors (Gaelic, Slavic, Arabic, etc.) |
@@ -64,18 +70,20 @@ Char-CNN model trained on **real name-ethnicity data** from Kaggle
 (`louisteitelbaum/american-names-by-multi-ethnic-national-origin`, CC-BY-SA-4.0).
 Not synthetic. Not guessed. Actual labeled data.
 
+<!-- readme-test: skip -->
 ```python
+# requires: pip install "ethnidata[hf]" (downloads the model from the HF Hub)
 from ethnidata.ml_model import NameOriginModelLoader
 
 loader = NameOriginModelLoader()
 result = loader.predict("Mohammed", top_k=5)
-# [{'country': 'Arabic', 'probability': 0.71},
-#  {'country': 'Iranian', 'probability': 0.12},
-#  {'country': 'Turkish', 'probability': 0.08}, ...]
-
-result = loader.predict("Björn", top_k=3)
-# [{'country': 'Scandinavian', 'probability': 0.84}, ...]
+# ML path:       {'country': ..., 'confidence': ..., 'top_5': [{'country': ..., 'confidence': ...}, ...], 'source': 'ml_model'}
+# fallback path: {'country': ..., 'country_name': ..., 'confidence': ..., 'source': 'rule_based'}
 ```
+
+> **Known issue:** the currently published model metadata on the Hub has no
+> `char2idx` mapping, so `predict()` falls back to the rule-based database
+> lookup (`'source': 'rule_based'`) instead of running the ONNX model.
 
 **Model details:**
 - Dataset: 20,461 real records, 20 country classes (African, Arabic, British, Chinese, German, Turkish…)
@@ -88,16 +96,37 @@ result = loader.predict("Björn", top_k=3)
 
 ## Database Coverage
 
-| Religion | Records | Coverage |
-|----------|---------|----------|
-| Christianity | 3.9M+ | 65.2% |
-| Buddhism | 1.3M+ | 22.1% |
-| Islam | 504K+ | 8.5% |
-| Judaism | 121K+ | 2.0% |
-| Hinduism | 90K+ | 1.5% |
-| Sikhism | 24K+ | 0.4% |
+Bundled `ethnidata.db` (shipped inside the wheel, fully offline):
 
-**Total: 5.9M+ records · 238 countries · 72 languages**
+| | Count |
+|---|---|
+| Records | 415,734 (169,197 first names · 246,537 last names) |
+| Countries | 238 |
+| Languages | 72 |
+| Regions | 6 (Africa, Americas, Asia, Europe, Oceania, Other) |
+
+Records with a religion label:
+
+| Religion | Records |
+|----------|---------|
+| Christianity | 122,247 |
+| Islam | 69,729 |
+| Buddhism | 6,888 |
+| Judaism | 4,850 |
+| Hinduism | 3,942 |
+
+About half of the records have no religion label, and roughly 40% of rows come
+from sources labelled `synthetic` / `synthetic_expanded`. You can check the
+numbers yourself:
+
+```python
+from ethnidata import EthniData
+
+stats = EthniData().get_stats()
+print(stats["countries"])   # 238
+print(stats["languages"])   # 72
+print(stats["total_first_names"] + stats["total_last_names"])   # 415734
+```
 
 ---
 
@@ -108,21 +137,22 @@ from ethnidata import EthniData
 
 ed = EthniData()
 
-# First name
-r = ed.predict_nationality("Hiroshi")
-print(r["nationality"])    # Japan
-print(r["confidence"])     # 0.91
-print(r["alternatives"])   # [{'nationality': 'China', 'prob': 0.06}, ...]
-
 # Last name
-r = ed.predict_nationality("Okonkwo", name_type="last")
-print(r["nationality"])    # Nigeria
-print(r["region"])         # Africa
+r = ed.predict_nationality("Tanaka", name_type="last")
+print(r["country_name"])   # Japan
+print(r["confidence"])     # 0.75
+print([c["country"] for c in r["top_countries"]])   # ['JPN', 'BTN', 'LAO', 'CHN', 'KHM']
+
+# First name: results can be spread over many countries
+r = ed.predict_nationality("Giuseppe")
+print(r["country_name"])   # Italy
+print(r["confidence"])     # 0.1829
 
 # With explanation
 r = ed.predict_nationality("O'Brien", name_type="last", explain=True)
-print(r["explanation"]["why"])  # "O' prefix is a strong Gaelic/Irish marker"
-print(r["morphology_signal"])   # {'primary_pattern': "o'", 'pattern_type': 'gaelic'}
+print(r["morphology_signal"]["primary_pattern"])   # o'
+print(r["morphology_signal"]["primary_type"])      # gaelic
+print(r["explanation"]["why"][1])                  # Strong morphological patterns detected: o'
 ```
 
 ---
@@ -134,20 +164,22 @@ from ethnidata import EthniData
 
 ed = EthniData()
 
-# Analyze first + last name together
+# Analyze first + last name together (first name weighted 0.4, last name 0.6)
 result = ed.predict_full_name("Mehmet", "Yılmaz")
-print(result["nationality"])   # Turkey
-print(result["confidence"])    # 0.95
-print(result["gender"])        # Male
-print(result["religion"])      # Islam
+print(result["country_name"])  # Türkiye
+print(result["confidence"])    # 0.48
 print(result["language"])      # Turkish
+print(result["region"])        # Asia
 
 # With explainability
-result = ed.predict_full_name("John", "Smith", explain=True)
-print(result["explanation"]["first_name_signal"])  # 'English/Christian'
-print(result["explanation"]["last_name_signal"])   # 'Anglo-Saxon occupational'
-print(result["ambiguity_score"])   # 0.15 (highly confident)
+result = ed.predict_full_name("Giuseppe", "Rossi", explain=True)
+print(result["country_name"])                          # Italy
+print(result["ambiguity_score"])                       # 0.9674
+print(result["explanation"]["confidence_breakdown"])   # {'frequency_strength': 0.5467, 'cross_source_agreement': 0.4533, 'name_uniqueness': 0.0, 'morphology_signal': 0.0, 'entropy_penalty': -0.2902}
 ```
+
+`predict_full_name` returns country, region and language only; use
+`predict_gender` / `predict_religion` for those attributes.
 
 ---
 
@@ -158,13 +190,10 @@ from ethnidata import EthniData
 
 ed = EthniData()
 
-for name in ["Maria", "Carlos", "Alex", "Kim"]:
-    r = ed.predict_nationality(name)
-    print(f"{name:10s} → gender: {r.get('gender', 'N/A'):8s}  confidence: {r.get('gender_confidence', 0):.2f}")
-# Maria      → gender: Female    confidence: 0.97
-# Carlos     → gender: Male      confidence: 0.94
-# Alex       → gender: Neutral   confidence: 0.52
-# Kim        → gender: Neutral   confidence: 0.61
+print(ed.predict_gender("Maria")["gender"])    # F
+print(ed.predict_gender("Carlos")["gender"])   # M
+print(ed.predict_gender("Carlos"))             # {'name': 'carlos', 'gender': 'M', 'confidence': 1.0, 'distribution': {'M': 1.0}}
+print(ed.predict_gender("Alex")["gender"])     # None (no gendered records for this name)
 ```
 
 ---
@@ -176,20 +205,10 @@ from ethnidata import EthniData
 
 ed = EthniData()
 
-names = [
-    ("Fatima", "Al-Rashid"),
-    ("Arjun", "Sharma"),
-    ("David", "Cohen"),
-    ("Harpreet", "Singh"),
-]
-
-for first, last in names:
-    r = ed.predict_full_name(first, last)
-    print(f"{first} {last}: {r['religion']} ({r['nationality']})")
-# Fatima Al-Rashid: Islam (Saudi Arabia)
-# Arjun Sharma: Hinduism (India)
-# David Cohen: Judaism (Israel)
-# Harpreet Singh: Sikhism (India)
+print(ed.predict_religion("Fatima")["religion"])                    # Islam
+print(ed.predict_religion("Arjun")["religion"])                     # Hinduism
+print(ed.predict_religion("Cohen", name_type="last")["religion"])   # Judaism
+print(ed.predict_religion("Harpreet")["religion"])                  # None (no labelled records)
 ```
 
 ---
@@ -201,18 +220,19 @@ from ethnidata.morphology import MorphologyEngine, NameFeatureExtractor
 
 # Detect cultural pattern from name morphology alone
 signal = MorphologyEngine.get_morphological_signal("O'Connor", "last")
-print(signal)
-# {'primary_pattern': "o'", 'pattern_type': 'gaelic', 'cultural_group': 'Irish', 'confidence': 0.88}
+print(signal["primary_pattern"])      # o'
+print(signal["primary_type"])         # gaelic
+print(signal["pattern_confidence"])   # 0.75
 
 signal = MorphologyEngine.get_morphological_signal("Kowalski", "last")
-print(signal)
-# {'primary_pattern': 'ski_suffix', 'pattern_type': 'slavic', 'cultural_group': 'Polish', ...}
+print(signal["primary_pattern"])      # -ski
+print(signal["primary_type"])         # slavic
 
-# Extract morphological features for analysis
-features = NameFeatureExtractor.extract("Nakamura", "last")
-print(features["suffix"])           # 'mura'
-print(features["length"])           # 8
-print(features["phonetic_family"])  # 'japanese'
+# Extract simple linguistic features
+features = NameFeatureExtractor.get_name_features("Nakamura")
+print(features["length"])             # 8
+print(features["ends_with_vowel"])    # True
+print(features["vowel_ratio"])        # 0.5
 ```
 
 ---
@@ -224,72 +244,79 @@ from ethnidata import EthniData
 
 ed = EthniData()
 
-# Shannon entropy: 0.0 = certain, 1.0 = maximally ambiguous
-names = ["Yılmaz", "Kim", "Alex", "Mohammed"]
-for name in names:
-    r = ed.predict_nationality(name, explain=True)
-    print(f"{name:12s}  ambiguity={r['ambiguity_score']:.2f}  level={r['confidence_level']}")
-# Yılmaz       ambiguity=0.11  level=High
-# Kim          ambiguity=0.74  level=Low
-# Alex         ambiguity=0.68  level=Low
-# Mohammed     ambiguity=0.22  level=High
+# Normalized Shannon entropy over the top countries: 0.0 = certain, 1.0 = maximally ambiguous
+r = ed.predict_nationality("O'Brien", name_type="last", explain=True)
+print(r["ambiguity_score"], r["confidence_level"])   # 0.0 High
+r = ed.predict_nationality("Ahmet", explain=True)
+print(r["ambiguity_score"], r["confidence_level"])   # 0.9954 Low
 ```
 
 ---
 
 ## Synthetic Data Generation
 
+`SyntheticDataEngine` samples names from a `FrequencyProvider` that you
+implement. A minimal provider backed by the bundled database:
+
 ```python
-from ethnidata import EthniData, SyntheticDataEngine, SyntheticConfig
+from ethnidata import EthniData, FrequencyProvider, SyntheticConfig, SyntheticDataEngine
 
 ed = EthniData()
 
-# Generate privacy-safe synthetic name dataset for Turkish names
-engine = SyntheticDataEngine(ed.freq_provider)
-config = SyntheticConfig(size=1000, country="TUR", include_gender=True)
+
+class DBFrequencyProvider(FrequencyProvider):
+    def _freq(self, country, name_type):
+        rows = ed.conn.execute(
+            "SELECT name, COUNT(*) AS n FROM names"
+            " WHERE country_code = ? AND name_type = ? GROUP BY name",
+            (country, name_type),
+        ).fetchall()
+        return {row["name"]: row["n"] for row in rows}
+
+    def get_first_name_freq(self, country):
+        return self._freq(country, "first")
+
+    def get_last_name_freq(self, country):
+        return self._freq(country, "last")
+
+
+engine = SyntheticDataEngine(DBFrequencyProvider())
+config = SyntheticConfig(size=20, country="TUR", include_probabilities=False)
 records = engine.generate(config)
 
-print(f"Generated {len(records)} synthetic records")
-for r in records[:3]:
-    print(f"  {r.first_name} {r.last_name} ({r.gender}) — {r.nationality}")
-# Mehmet Yılmaz (Male) — Turkey
-# Fatma Demir (Female) — Turkey
-# Ali Kaya (Male) — Turkey
-
-# Generate multi-country dataset
-config_multi = SyntheticConfig(
-    size=5000,
-    countries=["USA", "DEU", "JPN", "BRA"],
-    balanced=True,
-)
-dataset = engine.generate(config_multi)
+print(len(records))                # 20
+print(records[0].origin_country)   # TUR
 ```
+
+`SyntheticRecord` fields: `first_name`, `last_name`, `origin_country`,
+`context_country`, `nationality_top1`, `nationality_topk`, `ethnicity_topk`.
+Use `engine.export(records, cfg)` to write CSV or JSONL.
 
 ---
 
 ## Explainability Engine
 
 ```python
-from ethnidata import ExplainabilityEngine, EthniData
+from ethnidata import ExplainabilityEngine
 
-ed = EthniData()
-
-result = ed.predict_full_name("Giuseppe", "Rossi", explain=True)
-
-print(result["explanation"]["why"])
-# 'Giuseppe is a classic Italian form of Joseph; Rossi (pl. of rosso) is the most common Italian surname'
-
-print(result["explanation"]["confidence_breakdown"])
-# {'database_frequency': 0.91, 'morphology_match': 0.88, 'phonetic_score': 0.85}
-
-print(result["explanation"]["similar_names"])
-# ['Gioseppe', 'Beppe', 'Peppe'] — Italian variants
+# Normalized Shannon entropy of a probability distribution
+print(ExplainabilityEngine.calculate_ambiguity_score([1.0]))        # 0.0
+print(ExplainabilityEngine.calculate_ambiguity_score([0.5, 0.5]))   # 1.0
+print(ExplainabilityEngine.get_confidence_level(0.9, 0.1))          # High
 ```
+
+With `explain=True`, `predict_nationality` / `predict_full_name` add
+`ambiguity_score`, `confidence_level`, `morphology_signal` and an
+`explanation` dict with `why` (list of reasons), `confidence_breakdown`,
+`ambiguity_score` and `confidence_level`.
 
 ---
 
 ## Batch Processing
 
+Requires pandas, which is not an ethnidata dependency (`pip install pandas`).
+
+<!-- readme-test: skip -->
 ```python
 import pandas as pd
 from ethnidata import EthniData
@@ -305,13 +332,12 @@ results = []
 for _, row in df.iterrows():
     r = ed.predict_full_name(row["first_name"], row["last_name"])
     results.append({
-        "nationality": r["nationality"],
-        "religion":    r.get("religion", "Unknown"),
-        "confidence":  r["confidence"],
+        "country":    r["country_name"],
+        "confidence": r["confidence"],
     })
 
 df = df.join(pd.DataFrame(results))
-print(df[["first_name", "last_name", "nationality", "religion", "confidence"]])
+print(df[["first_name", "last_name", "country", "confidence"]])
 ```
 
 ---

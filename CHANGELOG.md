@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.1.1] - 2026-12-17
+
+### Fixed
+- **README**: every Python example now matches the real API and output (result keys
+  `country` / `country_name`, `NameFeatureExtractor.get_name_features`, a working
+  `FrequencyProvider` example for `SyntheticDataEngine`, `predict_religion` /
+  `predict_gender` instead of non-existent keys). Database figures corrected to the
+  bundled DB (415,734 records, 238 countries, 72 languages). Examples are now checked
+  by `tests/test_readme_examples.py`.
+- **predictor.py**: `predict_gender` only counts `'M'`/`'F'` and `predict_religion` only
+  counts known religion labels; rows with values shifted between columns previously
+  produced genders like `'olympics'` and religions like `'F'`.
+
 ## [4.4.0] - 2026-03-01
 
 ### Added

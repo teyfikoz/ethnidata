@@ -66,7 +66,7 @@ Usage:
     records = engine.generate(config)
 """
 
-__version__ = "5.1.0"
+__version__ = "5.1.1"
 __author__ = "Teyfik Oz"
 __license__ = "MIT"
 
